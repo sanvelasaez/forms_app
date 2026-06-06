@@ -15,6 +15,12 @@ class HomeScreen extends StatelessWidget {
             trailing: Icon(Icons.countertops_outlined),
             onTap: () => context.push('/cubits'),
           ),
+          ListTile(
+            title: Text('Counter Bloc Screen'),
+            subtitle: Text('This is the counter bloc screen'),
+            trailing: Icon(Icons.countertops_outlined),
+            onTap: () => context.push('/blocs'),
+          ),
         ],
       ),
     );

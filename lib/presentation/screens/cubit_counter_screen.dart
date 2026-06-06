@@ -19,12 +19,16 @@ class _CubitCounterScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final counterState = context.watch<CounterCubit>().state;
+    // Sustituido por context.select para escuchar solo el valor que nos interesa
+    // final counterState = context.watch<CounterCubit>().state;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'Cubit Counter Screen - Transactions: ${counterState.transactionCounter}',
+        // En vez de escuchar todo el estado (context.watch<CounterCubit>().state),
+        // solo escuchamos el valor que nos interesa para el título
+        title: context.select(
+          (CounterCubit value) =>
+              Text('Transactions: ${value.state.transactionCounter}'),
         ),
         actions: [
           IconButton(
@@ -35,7 +39,10 @@ class _CubitCounterScreen extends StatelessWidget {
       ),
       body: Center(
         child: BlocBuilder<CounterCubit, CounterState>(
+          // buildWhen solamente se debe usar para aplicar lógica extra
+          // buildWhen: (previous, current) => previous.counter != current.counter,
           builder: (context, state) {
+            print('Rebuilding Counter Text');
             return Text('Counter Value: ${state.counter}');
           },
         ),
