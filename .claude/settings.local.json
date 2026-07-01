@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(fvm releases *)",
+      "Bash(fvm.bat releases *)",
+      "Bash(fvm.bat install *)",
+      "Bash(fvm.bat flutter *)"
+    ]
+  }
+}
